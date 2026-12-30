@@ -1,0 +1,250 @@
+{
+  "phi2_additivity_check": {
+    "D_Phi2_tau_cl": "1.000000000000",
+    "D_product": "1.230807170987",
+    "D_sigma_tau_sep": "0.230807170987",
+    "additivity_err": "0.000e+00"
+  },
+  "schmitt_sutter_table": [
+    {
+      "b51_over_kappa": "1.096840979",
+      "b_eq51": "0.0496310309498",
+      "beats_teleportation": true,
+      "d": 2,
+      "delta": "1e-6",
+      "kappa_eq9": "0.0452490669987",
+      "log2_d": "1.0"
+    },
+    {
+      "b51_over_kappa": "1.046126898",
+      "b_eq51": "0.363172543584",
+      "beats_teleportation": true,
+      "d": 2,
+      "delta": "1e-4",
+      "kappa_eq9": "0.347159168081",
+      "log2_d": "1.0"
+    },
+    {
+      "b51_over_kappa": "0.9530898607",
+      "b_eq51": "2.27598237436",
+      "beats_teleportation": false,
+      "d": 2,
+      "delta": "1e-2",
+      "kappa_eq9": "2.38800397333",
+      "log2_d": "1.0"
+    },
+    {
+      "b51_over_kappa": "0.8734725514",
+      "b_eq51": "3.96122293862",
+      "beats_teleportation": false,
+      "d": 2,
+      "delta": "0.05",
+      "kappa_eq9": "4.53502852766",
+      "log2_d": "1.0"
+    },
+    {
+      "b51_over_kappa": "1.108235742",
+      "b_eq51": "0.0536310309498",
+      "beats_teleportation": true,
+      "d": 4,
+      "delta": "1e-6",
+      "kappa_eq9": "0.0483931612231",
+      "log2_d": "2.0"
+    },
+    {
+      "b51_over_kappa": "1.064266538",
+      "b_eq51": "0.403172543584",
+      "beats_teleportation": true,
+      "d": 4,
+      "delta": "1e-4",
+      "kappa_eq9": "0.378826665374",
+      "log2_d": "2.0"
+    },
+    {
+      "b51_over_kappa": "0.980669487",
+      "b_eq51": "2.67598237436",
+      "beats_teleportation": false,
+      "d": 4,
+      "delta": "1e-2",
+      "kappa_eq9": "2.72873012754",
+      "log2_d": "2.0"
+    },
+    {
+      "b51_over_kappa": "0.9025610488",
+      "b_eq51": "4.85565012962",
+      "beats_teleportation": false,
+      "d": 4,
+      "delta": "0.05",
+      "kappa_eq9": "5.37985783455",
+      "log2_d": "2.0"
+    },
+    {
+      "b51_over_kappa": "1.118240202",
+      "b_eq51": "0.0576310309498",
+      "beats_teleportation": true,
+      "d": 8,
+      "delta": "1e-6",
+      "kappa_eq9": "0.0515372554475",
+      "log2_d": "3.0"
+    },
+    {
+      "b51_over_kappa": "1.079607419",
+      "b_eq51": "0.443172543584",
+      "beats_teleportation": true,
+      "d": 8,
+      "delta": "1e-4",
+      "kappa_eq9": "0.410494162667",
+      "log2_d": "3.0"
+    },
+    {
+      "b51_over_kappa": "1.00212614",
+      "b_eq51": "3.07598237436",
+      "beats_teleportation": false,
+      "d": 8,
+      "delta": "1e-2",
+      "kappa_eq9": "3.06945628174",
+      "log2_d": "3.0"
+    },
+    {
+      "b51_over_kappa": "0.9237536265",
+      "b_eq51": "5.75007732062",
+      "beats_teleportation": false,
+      "d": 8,
+      "delta": "0.05",
+      "kappa_eq9": "6.22468714144",
+      "log2_d": "3.0"
+    },
+    {
+      "b51_over_kappa": "1.12709418",
+      "b_eq51": "0.0616310309498",
+      "beats_teleportation": true,
+      "d": 16,
+      "delta": "1e-6",
+      "kappa_eq9": "0.0546813496719",
+      "log2_d": "4.0"
+    },
+    {
+      "b51_over_kappa": "1.092750881",
+      "b_eq51": "0.483172543584",
+      "beats_teleportation": true,
+      "d": 16,
+      "delta": "1e-4",
+      "kappa_eq9": "0.44216165996",
+      "log2_d": "4.0"
+    },
+    {
+      "b51_over_kappa": "1.019295137",
+      "b_eq51": "3.47598237436",
+      "beats_teleportation": true,
+      "d": 16,
+      "delta": "1e-2",
+      "kappa_eq9": "3.41018243595",
+      "log2_d": "4.0"
+    },
+    {
+      "b51_over_kappa": "0.9398810456",
+      "b_eq51": "6.64450451162",
+      "beats_teleportation": false,
+      "d": 16,
+      "delta": "0.05",
+      "kappa_eq9": "7.06951644833",
+      "log2_d": "4.0"
+    },
+    {
+      "b51_over_kappa": "1.142062628",
+      "b_eq51": "0.0696310309498",
+      "beats_teleportation": true,
+      "d": 64,
+      "delta": "1e-6",
+      "kappa_eq9": "0.0609695381207",
+      "log2_d": "6.0"
+    },
+    {
+      "b51_over_kappa": "1.114097469",
+      "b_eq51": "0.563172543584",
+      "beats_teleportation": true,
+      "d": 64,
+      "delta": "1e-4",
+      "kappa_eq9": "0.505496654546",
+      "log2_d": "6.0"
+    },
+    {
+      "b51_over_kappa": "1.045054762",
+      "b_eq51": "4.27598237436",
+      "beats_teleportation": true,
+      "d": 64,
+      "delta": "1e-2",
+      "kappa_eq9": "4.09163474437",
+      "log2_d": "6.0"
+    },
+    {
+      "b51_over_kappa": "0.9628028706",
+      "b_eq51": "8.43335889362",
+      "beats_teleportation": false,
+      "d": 64,
+      "delta": "0.05",
+      "kappa_eq9": "8.7591750621",
+      "log2_d": "6.0"
+    }
+  ],
+  "tau0_benchmark": {
+    "D_tau0_dephased_bits": "1.000000000000000",
+    "S_tau0_bits": "2.564446521977064",
+    "k0_DW_lb_bits": "0.0213399156498405",
+    "k0_gt_289_14000": true,
+    "kernel_err": "0.000e+00",
+    "pt_diff": "2.776e-17",
+    "q0": "0.585786437626905",
+    "spectrum_err": "2.776e-17"
+  },
+  "tau0_separable_witness": {
+    "D_tau0_sigma_sep_bits": "0.501954807296",
+    "certified_gap_2EZ_minus_KD_ub": "0.982569698941",
+    "improvement_over_dephased_1bit": "0.498045192704",
+    "iterations": 120,
+    "k0_DW_lb_bits": "0.021339915650",
+    "n_active_gt_1e_6": 34,
+    "n_dictionary_states": 876,
+    "sigma_sep_min_PT_eig": "1.907e-03",
+    "sigma_sep_min_eig": "1.794844e-03"
+  },
+  "teleportation_crossovers": [
+    {
+      "d": 2,
+      "delta_tp": "0.00119564145505",
+      "kappa_at_1_16": "4.96073944811",
+      "log2_d": "1.0"
+    },
+    {
+      "d": 4,
+      "delta_tp": "0.00477069590758",
+      "kappa_at_1_16": "5.92655934456",
+      "log2_d": "2.0"
+    },
+    {
+      "d": 8,
+      "delta_tp": "0.00948440411913",
+      "kappa_at_1_16": "6.89237924102",
+      "log2_d": "3.0"
+    },
+    {
+      "d": 16,
+      "delta_tp": "0.014317599818",
+      "kappa_at_1_16": "7.85819913747",
+      "log2_d": "4.0"
+    },
+    {
+      "d": 64,
+      "delta_tp": "0.022788113791",
+      "kappa_at_1_16": "9.78983893038",
+      "log2_d": "6.0"
+    },
+    {
+      "d": 256,
+      "delta_tp": "0.0293217935238",
+      "kappa_at_1_16": "11.7214787233",
+      "log2_d": "8.0"
+    }
+  ],
+  "theorem": "Theorem 5"
+}

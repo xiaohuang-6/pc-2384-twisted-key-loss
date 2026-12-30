@@ -1,0 +1,31 @@
+{
+  "file_count": 25,
+  "files": {
+    "README.md": "7c409199e61ede5e3b328e25242c49f72afcdaac5fd0be0f7ad6d2089cd47bf4",
+    "cpp/crosscheck.cpp": "24efc805b32b66365070beae18c3a260a903481893033a5bed1279979ad3dddd",
+    "data/audit_report.json": "bbd9d2c6a5cb16825052b76276ca92eedd1a0f15a3c24abdfa5b50fc10038e05",
+    "data/results_t1.json": "ea9dbaea984eefd59d9fbd95c2876747fb3d3d94a2cfee14cabdc24b183b2c1a",
+    "data/results_t2.json": "28fb7fb99e881a6f389e688a496ef34dbadf731c3123a1a3e682f77f14e5f1c2",
+    "data/results_t3.json": "dc7b3d205c3fb9581a858f2abc5b70a9a0a6e1d4c4a32c7aaeab3873b69b16cb",
+    "data/results_t4.json": "8c8ac3632c7a27658b45d1ccbb22048bca142839936a3f513cb24366fb556be5",
+    "data/results_t5.json": "db3701acdb116007bf8f3bf0895c2c34cdae19937bca78b49f8f995481756c0a",
+    "figures/fig1_pc2384_bounds.png": "023a7699fbc7ebbeb52964cae29f759382b7e44768d407a15ed8aeb729eba2a2",
+    "figures/fig2_ceiling_bridge.png": "5b79b703b8297dade4af91f9345d039a75639475ab4b34ca1f997f9f9dd86d35",
+    "log.md": "4bc3e8e2328ca37937ab760f0b0e875e5adda167b3cbfed1afafafdba9921075",
+    "proof.md": "41eb2b09427efdb514fff45c33e8ca876141ada9ab0440eabc88e5bed3e1f415",
+    "scripts/audit_literature.py": "8e7763d437d8996247b6ddfcdee45a9f182416706c8b42c4435574bf190fe334",
+    "scripts/common.py": "74ebdbafa782dce8daf6e0ad4914673b0fb033ba953195276274c2ee96cb52b8",
+    "scripts/make_figures.py": "c9b31e4021283e1dfd5bb987a6da1e948c7d70259e2a635f812383ec240d5eb4",
+    "scripts/prove_theorem_1.py": "bf1316a342b6dd8bee7a0bf462835cc5152872d45ba378c1ee67441cc648248b",
+    "scripts/prove_theorem_2.py": "3e1a2e54c7ed64dee3f38a26665c435847da50f1c0ec0137168c16bad7aef26f",
+    "scripts/prove_theorem_3.py": "2da1ba3c36fc93fe5d31f097ab4b4fc752021ea9349f433bdb07f1f318618240",
+    "scripts/prove_theorem_4.py": "31df80428fa3fb48d909d4ca2fa95516c4b31e30147e6ce9a419fa171d11fe80",
+    "scripts/prove_theorem_5.py": "95b4512d1bf18b582a85452a22c62abdb1777c516ae40b3debd702706944b2f9",
+    "scripts/test_tamper.py": "ee8b1854e6b736fddcc0db45d609ba6be16ec3b5eee083917ae38ea026b1d560",
+    "scripts/validate_markdown.py": "d10c318efbb007c7ee4c91bd34d380a4d003e7baa155271c0224d9ed693c170e",
+    "scripts/verify_manifest.py": "df825233e3e6a775b7e614e887074569ab87c56067d5509ae3111cf62a340e5d",
+    "trace/events.jsonl": "febb0879cbd512a0c71d77bbe4178597e59a0d137fc866fd4cd836fe5a5fb3a4",
+    "verify.sh": "ebc786d2fa6e1ccb14ba0c3ecc8d60a4bd24af846fa1e92413b8d9b624401aab"
+  },
+  "schema": "pc-manifest/1"
+}

@@ -1,0 +1,162 @@
+{
+  "esq_continuity_table": [
+    {
+      "d": 4,
+      "delta": "5.887050113e-5",
+      "improvement_factor": "5.411821383",
+      "iota": "1e-8",
+      "ub_esq_af_2004": "0.703287875963",
+      "ub_esq_winter_uhlmann": "0.12995400739",
+      "v_uhlmann": "0.0108506929"
+    },
+    {
+      "d": 4,
+      "delta": "0.0005887050113",
+      "improvement_factor": "5.350904678",
+      "iota": "1e-6",
+      "ub_esq_af_2004": "1.89684101248",
+      "ub_esq_winter_uhlmann": "0.354489778204",
+      "v_uhlmann": "0.0343083583"
+    },
+    {
+      "d": 4,
+      "delta": "0.005887050113",
+      "improvement_factor": "5.214264245",
+      "iota": "1e-4",
+      "ub_esq_af_2004": "4.92893739066",
+      "ub_esq_winter_uhlmann": "0.94527955601",
+      "v_uhlmann": "0.1083487096"
+    },
+    {
+      "d": 4,
+      "delta": "0.05887050113",
+      "improvement_factor": "4.813912388",
+      "iota": "1e-2",
+      "ub_esq_af_2004": "11.7617317826",
+      "ub_esq_winter_uhlmann": "2.44327915299",
+      "v_uhlmann": "0.3380462488"
+    },
+    {
+      "d": 8,
+      "delta": "5.887050113e-5",
+      "improvement_factor": "5.44689669",
+      "iota": "1e-8",
+      "ub_esq_af_2004": "0.826051259299",
+      "ub_esq_winter_uhlmann": "0.1516553932",
+      "v_uhlmann": "0.0108506929"
+    },
+    {
+      "d": 8,
+      "delta": "0.0005887050113",
+      "improvement_factor": "5.400656679",
+      "iota": "1e-6",
+      "ub_esq_af_2004": "2.28505291709",
+      "ub_esq_winter_uhlmann": "0.423106494795",
+      "v_uhlmann": "0.0343083583"
+    },
+    {
+      "d": 8,
+      "delta": "0.005887050113",
+      "improvement_factor": "5.298359052",
+      "iota": "1e-4",
+      "ub_esq_af_2004": "6.15657122402",
+      "ub_esq_winter_uhlmann": "1.16197697516",
+      "v_uhlmann": "0.1083487096"
+    },
+    {
+      "d": 8,
+      "delta": "0.05887050113",
+      "improvement_factor": "5.015064757",
+      "iota": "1e-2",
+      "ub_esq_af_2004": "15.6438508288",
+      "ub_esq_winter_uhlmann": "3.11937165065",
+      "v_uhlmann": "0.3380462488"
+    },
+    {
+      "d": 16,
+      "delta": "5.887050113e-5",
+      "improvement_factor": "5.473190308",
+      "iota": "1e-8",
+      "ub_esq_af_2004": "0.948814642636",
+      "ub_esq_winter_uhlmann": "0.173356779009",
+      "v_uhlmann": "0.0108506929"
+    },
+    {
+      "d": 16,
+      "delta": "0.0005887050113",
+      "improvement_factor": "5.436523556",
+      "iota": "1e-6",
+      "ub_esq_af_2004": "2.67326482171",
+      "ub_esq_winter_uhlmann": "0.491723211385",
+      "v_uhlmann": "0.0343083583"
+    },
+    {
+      "d": 16,
+      "delta": "0.005887050113",
+      "improvement_factor": "5.356018134",
+      "iota": "1e-4",
+      "ub_esq_af_2004": "7.38420505738",
+      "ub_esq_winter_uhlmann": "1.3786743943",
+      "v_uhlmann": "0.1083487096"
+    },
+    {
+      "d": 16,
+      "delta": "0.05887050113",
+      "improvement_factor": "5.144553897",
+      "iota": "1e-2",
+      "ub_esq_af_2004": "19.5259698749",
+      "ub_esq_winter_uhlmann": "3.79546414831",
+      "v_uhlmann": "0.3380462488"
+    }
+  ],
+  "lyq_entropy_obstruction_table": [
+    {
+      "DeltaKD_lb_bits": "0.957012797259",
+      "S_C_given_AB_ub": "0.02039313524",
+      "S_Omega_bits": "9249.0",
+      "k": 8,
+      "m": 1536,
+      "margin_bits": "9248.02259407"
+    },
+    {
+      "DeltaKD_lb_bits": "2.56597977789",
+      "S_C_given_AB_ub": "0.0001407065547",
+      "S_Omega_bits": "18497.0",
+      "k": 16,
+      "m": 3072,
+      "margin_bits": "18494.4338795"
+    },
+    {
+      "DeltaKD_lb_bits": "5.76601499917",
+      "S_C_given_AB_ub": "4.009657428e-9",
+      "S_Omega_bits": "36993.0",
+      "k": 32,
+      "m": 6144,
+      "margin_bits": "36987.233985"
+    },
+    {
+      "DeltaKD_lb_bits": "12.1660149997",
+      "S_C_given_AB_ub": "1.800932858e-18",
+      "S_Omega_bits": "73985.0",
+      "k": 64,
+      "m": 12288,
+      "margin_bits": "73972.833985"
+    }
+  ],
+  "random_state_tests": {
+    "max_almost_pure_violation": "-4.717e-06",
+    "max_classical_a_S_AppBBp_minus_S_tot": "-2.755e-01",
+    "max_rev_CMI_over_2Sa": "0.797188",
+    "max_shield_entropy_identity_err": "8.882e-16",
+    "n_almost_pure_shields": 20,
+    "n_classical_a_states": 20,
+    "n_quantum_a_states": 20
+  },
+  "sympy_identities": {
+    "S_a_given_E_eq_neg_S_a_given_ApB": true,
+    "fwd_Ic_diff_eq_neg_S_a_given_ApB": true,
+    "identities_verified": 6,
+    "rev_Ic_diff_eq_CMI": true
+  },
+  "theorem": "Theorem 4"
+}

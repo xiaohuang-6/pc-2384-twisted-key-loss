@@ -1,0 +1,177 @@
+{
+  "checked_by_calculation": [
+    {
+      "claim": "(7/8)^32 < 2^-6 and m = ceil(32 k / theta)",
+      "computed": "(7/8)^32 = 0.01393983704 < 1/64 = 0.015625; optimal coeff = 31.145358 (+2.74% headroom)",
+      "delta_pct": 2.744,
+      "flagged": true,
+      "id": "AUD-01",
+      "note": "Inequality holds; m = ceil(32k/theta) has +2.75% conservative integer rounding above 6k/(theta*log2(8/7)).",
+      "source": "arXiv:2612.26590v2 End Matter Part B"
+    },
+    {
+      "abs_diff": 0.0,
+      "claim": "||W^Gamma||_1 = 32, ||(|W^Gamma|)^Gamma||_inf = 1",
+      "computed": "||W^Gamma||_1 = 32.000000000000, ||(|W^Gamma|)^Gamma||_inf = 1.000000000000",
+      "flagged": false,
+      "id": "AUD-02",
+      "note": "Exact integer verification of 64x64 permutation matrix partial transpose.",
+      "source": "arXiv:2612.26590v2 Eq. (B3)"
+    },
+    {
+      "claim": "k0 = 1 - h2(2 - sqrt(2)) >= 2(q0 - 1/2)^2/ln2 > 289/14000 > 1/50",
+      "computed": "k0 = 0.0213399156498, Pinsker = 0.0212344883947, 289/14000 = 0.0206428571429",
+      "flagged": false,
+      "id": "AUD-03",
+      "margin_above_289_14000": "0.000697058507",
+      "note": "Exact 80-dps chain verified.",
+      "source": "arXiv:2612.02372 Eq. (S44)"
+    },
+    {
+      "claim": "#12759 claims 'over 2.4x tighter at d=16, delta=1e-4'",
+      "computed": "2611.37775 = 0.004545516828, Winter = 0.001873047955, ratio = 2.426802x",
+      "flagged": false,
+      "id": "AUD-04",
+      "note": "Confirmed ratio exceeds 2.4x.",
+      "ratio": 2.426802,
+      "source": "arXiv:2611.37775v2 Prop. 7.2 Eq. (88) vs #12759 Thm. 2(3)"
+    },
+    {
+      "claim": "min(log2 d, kappa_{delta, d}) <= 4 sqrt(delta) log2 d + 4 h2(sqrt(delta)) for delta < 1/16",
+      "computed": "kappa(1e-4, 8) = 0.4104941627, min(log2 8, kappa) = 0.4104941627, Eq.(51) = 0.4431725436, ratio = 1.079607x",
+      "flagged": false,
+      "id": "AUD-05",
+      "note": "Eq. (51) holds as upper bound on min(log2 d, kappa_{delta, d}); Eq. (9) is slightly tighter.",
+      "ratio": 1.079607,
+      "source": "arXiv:2610.35722 Eq. (9) vs Eq. (51)"
+    },
+    {
+      "claim": "sqrt((1-eps)/M) jumps discontinuously from 1/M at eps=0 to ~1/sqrt(M) for any eps > 0",
+      "computed": "M=1024, eps=1e-6: #12759=0.031249984375, Thm3=0.00118966313487, ratio=26.2679x",
+      "flagged": true,
+      "id": "AUD-06",
+      "note": "Flagged structural gap closed by our Theorem 3 (continuous interpolation 1/M <-> 1/sqrt(M)).",
+      "ratio": 26.267927,
+      "source": "#12759 Theorem 1(2) vs our Theorem 3"
+    },
+    {
+      "claim": "Winter O(sqrt(iota) log d) vs twirled-Petz O(iota / mu_*) for full-rank zero-key states",
+      "computed": "d=8, mu_*=0.1, iota=1e-8: #12759=0.002177600182, Thm2=4.0e-7, speedup=5444.00x",
+      "flagged": true,
+      "id": "AUD-07",
+      "note": "Flagged regime tightening: linear-in-iota beats sqrt(iota) as iota -> 0 at fixed full-rank mu_* > 0.",
+      "ratio": 5444.0005,
+      "source": "#12759 Theorem 3(2) vs our Theorem 2"
+    },
+    {
+      "claim": "#12759 claims '>2.5x tighter numerically at d_A=2'",
+      "computed": "2107.10737 Prop.3 = 0.344503036, #12759 = 0.1359182505, ratio = 2.534634x",
+      "flagged": false,
+      "id": "AUD-08",
+      "note": "Confirmed ratio exceeds 2.5x; additionally note arXiv:2107.10737v2 Eq. (1) writes I(a:B|A) shorthand vs Prop. 3 I(a:BB'|A'').",
+      "ratio": 2.534634,
+      "source": "arXiv:2107.10737v2 Prop. 3 vs #12759 Thm. 4(3)"
+    },
+    {
+      "claim": "U_{k,theta}/k -> 2/(3(1-theta)) as k -> inf; at theta=1/6 gives 4/5 = 0.8 (locking >= 1/5)",
+      "computed": "2/(3*(1-1/6)) = 0.8; k=256 U/k = 0.802476503907",
+      "delta": "0.002476503907",
+      "flagged": false,
+      "id": "AUD-09",
+      "note": "Converges to 4/5 as k grows.",
+      "source": "arXiv:2612.26590v2 Theorem 1"
+    },
+    {
+      "claim": "E_R(tau_0) strictly below computational-basis dephasing bound 1.0 bit",
+      "computed": "D(tau_0 || sigma_sep) = 0.50195481 < 1.00000000 (certified convex product ensemble)",
+      "delta": 0.49804519,
+      "flagged": false,
+      "id": "AUD-10",
+      "note": "Self-certified finite convex combination of pure product states (no SDP solver).",
+      "source": "arXiv:2612.02372 Eq. (S43) (Hadamard PPT key state tau_0)"
+    },
+    {
+      "claim": "#13730 cites arXiv:2612.25102 as 'L. Schmitt and M. M. Wilde, Continuity of two-way quantum capacities'",
+      "computed": "actual_authors='Vishal Singh and Mark M. Wilde' != 'L. Schmitt and M. M. Wilde'; actual_title='Two-way assisted quantum and secret-key capacities from bipartite state distillation'",
+      "flagged": true,
+      "id": "AUD-11",
+      "note": "Factual bibliographic discrepancy flagged from primary arXiv:2612.25102v1 metadata (15 Dec 2026).",
+      "source": "Physics Commons #13730 vs arXiv:2612.25102v1"
+    }
+  ],
+  "manual_reading_only": [
+    {
+      "id": "MAN-01",
+      "item": "Title, authors (K. Horodecki et al.), PRA 104 052422 (2021), Eq. (1) shorthand vs Prop. 3 Eq. (103), Section V partial non-locking.",
+      "source": "arXiv:2107.10737v2 (15 May 2022)"
+    },
+    {
+      "id": "MAN-02",
+      "item": "Title, authors (L. Schmitt, D. Sutter), Theorem 1.2, Lemma 2.1 Eq. (11), Eqs. (8)-(10), Eq. (51).",
+      "source": "arXiv:2610.35722v1 (26 Oct 2026)"
+    },
+    {
+      "id": "MAN-03",
+      "item": "Title, authors (V. Blakaj et al.), Sections 7.1-7.4, Prop. 7.2-7.3, Thm. 7.4-7.5, ref [20] L. Y. Gao Zenodo 2026, explicit non-inference of E_Z^inf converse.",
+      "source": "arXiv:2611.37775v2 (21 Dec 2026)"
+    },
+    {
+      "id": "MAN-04",
+      "item": "Title, authors (S. Das, S. B\u00e4uml, K. Horodecki), Sec. S7.1 Eq. (S43)-(S44), S9.1-S9.5 (Thm. S17-S19, Prop. S14-S15), Open Problem S7 (Continuity).",
+      "source": "arXiv:2612.02372v1 (1 Dec 2026)"
+    },
+    {
+      "id": "MAN-05",
+      "item": "Title, authors (V. Singh, M. M. Wilde), Thm. 6.2, Cor. 6.3, Sec. 6.4, App. D.4 Eqs. (D.23)-(D.29).",
+      "source": "arXiv:2612.25102v1 (15 Dec 2026)"
+    },
+    {
+      "id": "MAN-06",
+      "item": "Title, authors (A.-X. Liu, X.-H. Yu, C.-F. Qiao), Lemma 1, Thm. 1, Eqs. (1)-(23), End Matter Parts A & B (6-qubit S, T, W encoding, Alice 5k+3m+1 qubits, Bob k+3m qubits).",
+      "source": "arXiv:2612.26590v2 (28 Dec 2026)"
+    },
+    {
+      "id": "MAN-07",
+      "item": "Theorem 2.1 Eqs. (17)-(19), beta_0(t) = (pi/2)/(cosh(pi t)+1), Eq. (10) measured relative entropy context.",
+      "source": "arXiv:1509.07127v5 (JRSWW 2018)"
+    },
+    {
+      "id": "MAN-08",
+      "item": "Quantum conditional mutual information and approximate Markov chains (abstract inspected).",
+      "source": "arXiv:1410.0664 (Fawzi & Renner 2015)"
+    },
+    {
+      "id": "MAN-09",
+      "item": "Tight uniform continuity bounds for conditional entropy and relative entropy distances.",
+      "source": "arXiv:1507.07775 (Winter 2016)"
+    },
+    {
+      "id": "MAN-10",
+      "item": "IQOQI Vienna Open Quantum Problems #25: Lockable entanglement measures (quant-ph/0404096, quant-ph/0501090).",
+      "source": "oqp.iqoqi.oeaw.ac.at/lockable-entanglement-measures"
+    },
+    {
+      "id": "MAN-11",
+      "item": "Tianyu Chen, prior accepted partial result on PC-2384 (Prop. 1, Thm. 1-4); 8/9 automated check report; credited explicitly with zero overlap.",
+      "source": "Physics Commons #12759 (accepted 29 Dec 2026)"
+    },
+    {
+      "id": "MAN-12",
+      "item": "Huai-Ming Yu, prior accepted partial result on PC-14816 (zero-key continuity, ray continuity, single-Bell-pair equivalence); credited explicitly.",
+      "source": "Physics Commons #13730 (accepted 30 Dec 2026)"
+    },
+    {
+      "id": "MAN-13",
+      "item": "Prior PC-266 solution by Denis Titov (reverse-hashing-saturating states) and catalog consistency challenge #3245; credited explicitly.",
+      "source": "Physics Commons #133 & #3245"
+    },
+    {
+      "id": "MAN-14",
+      "item": "Prop. 1 Eqs. (20)-(21) CMI continuity with 2g(eps) term.",
+      "source": "arXiv:1512.09047 (Shirokov 2017)"
+    }
+  ],
+  "n_checked_by_calculation": 11,
+  "n_flagged": 4,
+  "n_manual_reading_only": 14
+}
