@@ -243,6 +243,21 @@ long double check_t1(const std::string& data_dir) {
     long double th_p = alpha_p / (3.0L * alpha_p + std::sqrt(disc_p));
     long double c_p = th_p * (1.0L - 3.0L * th_p) / (3.0L * (1.0L - th_p) * (th_p + alpha_p));
     max_err = std::max(max_err, std::fabsl(c_p - extract_num_after_key(j, "c_star_paper")));
+
+    // Check flagged product-branch key rates at k=64, theta=1/6, p=1e-2: K_D(aA'':BB')=p*k, K_D(A'':BB')<=p*U
+    std::regex re_p("\"DeltaKD_lb\"\\s*:\\s*\"([0-9.eE+-]+)\"\\s*,\\s*\"KD_App_BBp_ub\"\\s*:\\s*\"([0-9.eE+-]+)\"\\s*,\\s*\"KD_aApp_BBp\"\\s*:\\s*\"([0-9.eE+-]+)\"[^}]*?\"p\"\\s*:\\s*\"1e-2\"");
+    std::smatch mp;
+    require(std::regex_search(j, mp, re_p), "Found T1 flagged product-branch row p=1e-2");
+    const long double p_val = 1e-2L;
+    const long double d64 = std::ldexp(1.0L, 64);
+    const long double u64 = ((log2_ld(3.0L) + 128.0L + std::log1p(1.0L / d64 + 1.0L / (3.0L * d64 * d64)) / ln2_ld()) / 3.0L +
+                             std::log1p(1.0L / d64) / ln2_ld()) / (5.0L / 6.0L);
+    const long double kd_full_py = std::stold(mp[3].str());
+    const long double kd_ret_py = std::stold(mp[2].str());
+    const long double dkd_py = std::stold(mp[1].str());
+    max_err = std::max(max_err, std::fabsl(kd_full_py - p_val * 64.0L));
+    max_err = std::max(max_err, std::fabsl(kd_ret_py - p_val * u64));
+    max_err = std::max(max_err, std::fabsl(dkd_py - p_val * (64.0L - u64)));
     return max_err;
 }
 
@@ -278,7 +293,36 @@ long double check_t2(const std::string& data_dir) {
     require(std::regex_search(j, m2, re2), "Found T2 d2_petz d=8, mu=1e-1, iota=1e-6");
     long double py_d2 = std::stold(m2[1].str());
     long double err2 = std::fabsl(d2_ub - py_d2) / py_d2;
-    return std::max(rel_err, err2);
+
+    // Also verify rank-deficient Pauli-twisted witness rho^(q)_{aAB} at q=0.5 and q=0.3
+    long double err3 = 0.0L;
+    for (const char* qstr : {"0.5", "0.3"}) {
+        const long double q = std::stold(qstr);
+        const std::string qpat = std::string("\"Ic_B_given_aA_bits\"\\s*:\\s*\"([0-9.eE+-]+)\"[^}]*?\"iota_bits\"\\s*:\\s*\"([0-9.eE+-]+)\"[^}]*?\"mu_star\"\\s*:\\s*\"([0-9.eE+-]+)\"[^}]*?\"q\"\\s*:\\s*") + qstr;
+        std::regex rew(qpat);
+        std::smatch mw;
+        require(std::regex_search(j, mw, rew), std::string("Found T2 twisted witness q=") + qstr);
+        const long double ic_py = std::stold(mw[1].str());
+        const long double io_py = std::stold(mw[2].str());
+        const long double mu_py = std::stold(mw[3].str());
+
+        const long double disc_q = std::sqrt(1.0L - 2.0L * q * (1.0L - q));
+        const long double lp = 0.25L * (1.0L + disc_q);
+        const long double lm = 0.25L * (1.0L - disc_q);
+        const long double mu_cpp = (q * lm) / (2.0L * (1.0L - q));
+        const long double s_aA = -2.0L * (lp * log2_ld(lp) + lm * log2_ld(lm));
+        const long double s_rho = 1.0L;  // U (I_2/2 x |phi_q><phi_q|) U^\dagger has eigenvalues {1/2, 1/2, 0^6}
+        const long double s_AB = h2_ld(q) + 1.0L;
+        const long double s_A = h2_ld(q);
+        const long double ic_cpp = s_aA - s_rho;
+        const long double io_cpp = s_aA + s_AB - s_rho - s_A;
+        const long double del_fr = std::sqrt(-std::expm1(-ln2_ld() * io_cpp));
+        require(6.0L * mu_cpp <= del_fr, "rank-deficit (D-r)*mu_* <= delta_fr");
+        err3 = std::max(err3, std::fabsl(mu_cpp - mu_py) / mu_py);
+        err3 = std::max(err3, std::fabsl(ic_cpp - ic_py) / std::max(1.0L, std::fabsl(ic_py)));
+        err3 = std::max(err3, std::fabsl(io_cpp - io_py) / io_py);
+    }
+    return std::max(std::max(rel_err, err2), err3);
 }
 
 // --- Theorem 3: exact D2 root q_max and crossover eps*(M) ---

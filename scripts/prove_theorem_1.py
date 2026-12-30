@@ -313,7 +313,9 @@ def main() -> None:
             "h2_1_over_2d": arb_str(h2_err, 10),
         })
 
-    # BEC_p sweep at fixed k = 64, theta = 1/6 (demonstrates ratio stays strictly unbounded in d even as iota -> 0)
+    # Flagged product-branch sweep at fixed k = 64, theta = 1/6:
+    # Omega^(p)_{aFAB} = (1-p)|0><0|_a |0><0|_F |00><00|_{AB} + p|1><1|_F (1/2 sum_c |c><c|_a sigma_{c,AB})
+    # Exact key rates (no additivity needed): K_D(aA'':BB') = p*k, K_D(A'':BB') = p*K_D(rho) <= p*U_{k,theta}.
     k_fix = 64
     d_fix = flint.arb(2) ** k_fix
     m_fix = 192 * k_fix
@@ -323,7 +325,10 @@ def main() -> None:
     bec_rows = []
     for exp_p in (-6, -4, -2, -1, 0):
         p = flint.arb(10) ** exp_p
-        dkd_lb = p * gap_fix
+        kd_full = p * flint.arb(k_fix)
+        kd_ret_ub = p * u_fix
+        dkd_lb = kd_full - kd_ret_ub
+        require_true(abs(arb_to_float(dkd_lb - p * gap_fix)) < 1e-12, "p*k - p*U == p*(k-U)")
         iota_ub = p
         iota_lb = p * (flint.arb(1) - arb_h2(flint.arb(1) / (flint.arb(2) * d_fix)))
         # Negative control: pure-shield bound is min(S(a), iota) <= iota
@@ -331,6 +336,8 @@ def main() -> None:
         require_true(dkd_lb > pure_shield_ub, f"locking beats pure-shield bound at p=10^{exp_p}")
         bec_rows.append({
             "p": f"1e{exp_p}",
+            "KD_aApp_BBp": arb_str(kd_full, 12),
+            "KD_App_BBp_ub": arb_str(kd_ret_ub, 12),
             "iota_lb": arb_str(iota_lb, 12),
             "iota_ub": arb_str(iota_ub, 12),
             "DeltaKD_lb": arb_str(dkd_lb, 12),
@@ -352,9 +359,9 @@ def main() -> None:
     c_ppt_exact = flint.arb(1) / (flint.arb(3) * (flint.arb(1) + flint.arb(18) / log2_87))
     c_ppt_paper = flint.arb(1) / (flint.arb(3) * flint.arb(97))
 
-    # Local-recovery vs multi-copy error-disturbance sanity check on Omega^(p) (p=0.5, k=64)
-    # Local Alice guess C=0 on erased branch gives p_err = p/2 = 0.25, delta_dist = 0 -> sum = 0.25;
-    # On n copies with i.i.d. erasure, p_err(R^ox n) = 1 - (1 - p/2)^n -> 1 as n -> inf.
+    # Local recovery of discarded qubit a on Omega^(p)_{aFAB} (p=0.5, k=64):
+    # Outputs a=0 on F=0 (error 0) and guesses a=0 on F=1 (error 1/2 since Omega_{aA|F=1} = I_a/2 x I_A/d_A),
+    # giving single-copy p_err = p/2 = 0.25, delta_dist = 0; on n i.i.d. copies p_err(R^ox n) = 1 - (1 - p/2)^n -> 1.
     ed_n_rows = []
     for n in (1, 10, 50, 100):
         pe_n = 1.0 - (1.0 - 0.25) ** n

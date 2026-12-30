@@ -5,6 +5,9 @@ export PYTHONDONTWRITEBYTECODE=1
 export OPENBLAS_NUM_THREADS=1
 export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1
+export BLIS_NUM_THREADS=1
+export NUMEXPR_NUM_THREADS=1
+export FLINT_NUM_THREADS=1
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT"
@@ -48,7 +51,7 @@ g++ -std=c++17 -O2 -Wall -Wextra -Werror "$ROOT/cpp/crosscheck.cpp" -o "$CC_BIN"
 "$PYTHON" -B "$ROOT/scripts/validate_markdown.py"
 "$PYTHON" -B "$ROOT/scripts/verify_manifest.py"
 
-# Adversarial 36-test tamper suite
+# Adversarial 38-test tamper suite
 "$PYTHON" -B "$ROOT/scripts/test_tamper.py"
 
 # Final zero-.pyc check
@@ -57,4 +60,4 @@ if [[ "$PYC_COUNT" -ne 0 ]]; then
   echo "ERROR: PYC_COUNT=$PYC_COUNT" >&2
   exit 1
 fi
-echo "VERIFY PASS: all theorems, audit, C++17, markdown/hygiene, manifest, 36/36 tamper, PYC_COUNT=0"
+echo "VERIFY PASS: all theorems, audit, C++17, markdown/hygiene, manifest, 38/38 tamper, PYC_COUNT=0"

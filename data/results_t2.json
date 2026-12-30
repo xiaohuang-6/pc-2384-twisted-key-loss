@@ -285,5 +285,55 @@
       }
     ]
   },
+  "rank_deficient_twisted_witness": [
+    {
+      "D_minus_r_times_mu_star": "0.219669914110",
+      "Ic_B_given_aA_bits": "0.600876036693",
+      "KD_A_B": 0.0,
+      "comm_norm_rho_aA": "0.000000000000e+00",
+      "d_A": 2,
+      "d_B": 2,
+      "d_a": 2,
+      "delta_fr": "0.818732722066",
+      "delta_rec": "0.645284707521",
+      "dim_total": 8,
+      "iota_bits": "1.600876036693",
+      "lam_max_rho_A": "0.500000000000",
+      "lam_min_rho_AB": "0.250000000000",
+      "lam_min_rho_aA": "0.073223304703",
+      "lam_min_tilde": "0.036611652352",
+      "mu_star": "0.036611652352",
+      "prod_trace_err": "2.220e-16",
+      "q": 0.5,
+      "rank_rho": 2,
+      "two_D_bits": "3.201752073386",
+      "ub_d2_petz": "10.466704696124",
+      "ub_lin_4iota_mu": "174.903445636955"
+    },
+    {
+      "D_minus_r_times_mu_star": "0.076635864454",
+      "Ic_B_given_aA_bits": "0.527089643247",
+      "KD_A_B": 0.0,
+      "comm_norm_rho_aA": "1.296148139682e-01",
+      "d_A": 2,
+      "d_B": 2,
+      "d_a": 2,
+      "delta_fr": "0.808098620617",
+      "delta_rec": "0.625832409459",
+      "dim_total": 8,
+      "iota_bits": "1.527089643247",
+      "lam_max_rho_A": "0.700000000000",
+      "lam_min_rho_AB": "0.150000000000",
+      "lam_min_rho_aA": "0.059605672353",
+      "lam_min_tilde": "0.029802836177",
+      "mu_star": "0.012772644076",
+      "prod_trace_err": "3.331e-16",
+      "q": 0.3,
+      "rank_rho": 2,
+      "two_D_bits": "3.054179286493",
+      "ub_d2_petz": "13.380092001357",
+      "ub_lin_4iota_mu": "478.237594093286"
+    }
+  ],
   "theorem": "Theorem 2"
 }

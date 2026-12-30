@@ -131,17 +131,17 @@ def main() -> None:
         "note": "Flagged structural gap closed by our Theorem 3 (continuous interpolation 1/M <-> 1/sqrt(M)).",
     })
 
-    # AUD-07: #12759 Thm. 3(2) vs our Theorem 2 full-rank linear bound at d=8, mu_*=0.1, iota=1e-8
+    # AUD-07: #12759 Thm. 3(2) vs our Theorem 2 linear bound at d=8, mu_*=0.1, iota=1e-8 (full-rank marginals; fixed mu_* > 0 on full-rank states)
     c_row = next(r for r in t2["comparison_table"] if r["d"] == 8 and r["mu_star"] == "1e-1" and r["iota"] == "1e-8")
     sp_t2 = float(c_row["speedup_12759_over_lin"])
     checked.append({
         "id": "AUD-07",
         "source": "#12759 Theorem 3(2) vs our Theorem 2",
-        "claim": "Winter O(sqrt(iota) log d) vs twirled-Petz O(iota / mu_*) for full-rank zero-key states",
+        "claim": "Winter O(sqrt(iota) log d) vs twirled-Petz O(iota / mu_*) for zero-key states with full-rank marginals (fixed mu_* > 0 on full-rank states)",
         "computed": f"d=8, mu_*=0.1, iota=1e-8: #12759={c_row['ub_12759_winter']}, Thm2={c_row['ub_lin_4iota_mu']}, speedup={sp_t2:.2f}x",
         "ratio": round(sp_t2, 4),
         "flagged": bool(sp_t2 > 1.0),
-        "note": "Flagged regime tightening: linear-in-iota beats sqrt(iota) as iota -> 0 at fixed full-rank mu_* > 0.",
+        "note": "Flagged regime tightening: linear-in-iota beats sqrt(iota) as iota -> 0 at fixed mu_* > 0 (for rank-deficient twisted states, Theorem 2 applies under full-rank marginals with mu_* <= sqrt(1-2^-iota)/(D-r)).",
     })
 
     # AUD-08: #12759 Thm. 4(3) vs arXiv:2107.10737v2 Prop. 3 at d_A=2, iota=1e-4

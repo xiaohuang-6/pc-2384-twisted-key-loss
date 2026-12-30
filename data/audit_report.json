@@ -55,11 +55,11 @@
       "source": "#12759 Theorem 1(2) vs our Theorem 3"
     },
     {
-      "claim": "Winter O(sqrt(iota) log d) vs twirled-Petz O(iota / mu_*) for full-rank zero-key states",
+      "claim": "Winter O(sqrt(iota) log d) vs twirled-Petz O(iota / mu_*) for zero-key states with full-rank marginals (fixed mu_* > 0 on full-rank states)",
       "computed": "d=8, mu_*=0.1, iota=1e-8: #12759=0.002177600182, Thm2=4.0e-7, speedup=5444.00x",
       "flagged": true,
       "id": "AUD-07",
-      "note": "Flagged regime tightening: linear-in-iota beats sqrt(iota) as iota -> 0 at fixed full-rank mu_* > 0.",
+      "note": "Flagged regime tightening: linear-in-iota beats sqrt(iota) as iota -> 0 at fixed mu_* > 0 (for rank-deficient twisted states, Theorem 2 applies under full-rank marginals with mu_* <= sqrt(1-2^-iota)/(D-r)).",
       "ratio": 5444.0005,
       "source": "#12759 Theorem 3(2) vs our Theorem 2"
     },

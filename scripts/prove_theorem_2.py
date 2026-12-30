@@ -1,6 +1,7 @@
-"""Theorem 2: Parameter-free twirled-Petz linear-in-CMI O(iota / mu_*) bound for full-rank
-zero-key retained states, sharp ||Delta||_2^2 <= 2 delta^2 non-commuting D_2 inequality,
-star-shaped mixture envelope, and non-zero E_Z perturbation bound."""
+"""Theorem 2: Parameter-free twirled-Petz linear-in-CMI O(iota / mu_*) bound under
+full-rank marginals rho_{aA''} > 0 and rho_{A''BB'} > 0 (rho_{aA''BB'} itself need not
+have full rank), sharp ||Delta||_2^2 <= 2 delta^2 non-commuting D_2 inequality,
+star-shaped mixture envelope, and explicit rank-deficient twisted-state witness."""
 
 from __future__ import annotations
 
@@ -307,20 +308,143 @@ def negative_control_rank_deficient() -> dict:
     return {"mu_star": f"{mu_star:.3e}", "linear_bound_applies": False}
 
 
+def test_rank_deficient_twisted_witness() -> list[dict]:
+    """Explicit rank-deficient non-Schmidt Pauli-twisted family rho^(q)_{aAB} with
+    d_A = d_B = d_a = 2, d_{B'} = 1 (d_A*d_B = 4 > 1), rank(rho) = 2 < 8,
+    full-rank marginals rho_{aA} > 0 and rho_{AB} = diag(1-q, q) x I_2/2 > 0
+    (hence K_D(A:B) = 0 unconditionally), non-commuting [rho_{aA}, I_a x rho_A] != 0
+    for q in (0, 1/2), and exact verification of Theorem 2 and the rank-deficit bound
+    (D - r) * mu_* <= delta_rec <= sqrt(1 - 2^-iota)."""
+    ket0 = np.array([1.0, 0.0], dtype=np.complex128)
+    ket1 = np.array([0.0, 1.0], dtype=np.complex128)
+    ketp = (ket0 + ket1) / math.sqrt(2.0)
+    ketm = (ket0 - ket1) / math.sqrt(2.0)
+    I2 = np.eye(2, dtype=np.complex128)
+    X2 = np.array([[0.0, 1.0], [1.0, 0.0]], dtype=np.complex128)
+    Z2 = np.array([[1.0, 0.0], [0.0, -1.0]], dtype=np.complex128)
+    Y2 = np.array([[0.0, -1j], [1j, 0.0]], dtype=np.complex128)
+    # Build controlled unitary U on (a, A, B) controlled in {|0>,|1>}_A x {|+>,|->}_B
+    basis_AB = [
+        (np.kron(ket0, ketp), I2),
+        (np.kron(ket0, ketm), X2),
+        (np.kron(ket1, ketp), Z2),
+        (np.kron(ket1, ketm), Y2),
+    ]
+    U_aAB = np.zeros((8, 8), dtype=np.complex128)
+    for vec_AB, P_a in basis_AB:
+        U_aAB += np.kron(P_a, np.outer(vec_AB, vec_AB.conj()))
+    require_true(float(np.max(np.abs(U_aAB @ U_aAB.conj().T - np.eye(8)))) < 1e-14, "U_aAB unitary")
+
+    rows = []
+    for q in (0.5, 0.3):
+        phi_q = math.sqrt(1.0 - q) * np.kron(ket0, ket0) + math.sqrt(q) * np.kron(ket1, ket1)
+        rho_in = np.kron(0.5 * I2, np.outer(phi_q, phi_q.conj()))
+        rho = U_aAB @ rho_in @ U_aAB.conj().T
+        rho = 0.5 * (rho + rho.conj().T)
+
+        eigs_rho = np.linalg.eigvalsh(rho)
+        rank_rho = int(np.sum(eigs_rho > 1e-12))
+        require_true(rank_rho == 2 and float(np.min(eigs_rho)) < 1e-14, "rho^(q) strictly rank-deficient (rank 2 < 8)")
+
+        rho_aA = ptrace(rho, (2, 2, 2), (0, 1))
+        rho_A = ptrace(rho, (2, 2, 2), (1,))
+        rho_B = ptrace(rho, (2, 2, 2), (2,))
+        rho_AB = ptrace(rho, (2, 2, 2), (1, 2))
+
+        # Verify exact product form rho_{AB} = diag(1-q, q) x I_2/2 => K_D(A:B) = 0
+        rho_AB_expected = np.kron(np.diag([1.0 - q, q]), 0.5 * I2)
+        prod_err = float(np.sum(np.abs(np.linalg.eigvalsh(rho_AB - rho_AB_expected))))
+        require_true(prod_err < 1e-14, "rho_AB exact product diag(1-q,q) x I_2/2")
+        prod_self_err = float(np.sum(np.abs(np.linalg.eigvalsh(rho_AB - np.kron(rho_A, rho_B)))))
+        require_true(prod_self_err < 1e-14, "rho_AB == rho_A x rho_B")
+
+        # Verify closed-form eigenvalues of rho_{aA} and mu_*(q)
+        lam_aA_min = float(np.min(np.linalg.eigvalsh(rho_aA)))
+        lam_aA_exact = 0.25 * (1.0 - math.sqrt(1.0 - 2.0 * q * (1.0 - q)))
+        require_true(abs(lam_aA_min - lam_aA_exact) < 1e-14, "closed-form lam_min(rho_aA)")
+        lam_AB_min = float(np.min(np.linalg.eigvalsh(rho_AB)))
+        lam_A_max = float(np.max(np.linalg.eigvalsh(rho_A)))
+        mu_star = lam_AB_min * lam_aA_min / lam_A_max
+        mu_exact = q * (1.0 - math.sqrt(1.0 - 2.0 * q * (1.0 - q))) / (8.0 * (1.0 - q))
+        require_true(abs(mu_star - mu_exact) < 1e-14 and mu_star > 0.0, "closed-form mu_*(q) > 0")
+
+        comm_norm = float(np.linalg.norm(rho_aA @ np.kron(I2, rho_A) - np.kron(I2, rho_A) @ rho_aA))
+        if q < 0.49:
+            require_true(comm_norm > 1e-3, "non-commuting [rho_aA, I_a x rho_A] != 0 at q=0.3")
+
+        iota = max(vne_bits(rho_aA) + vne_bits(rho_AB) - vne_bits(rho) - vne_bits(rho_A), 0.0)
+        ic_B_aA = vne_bits(rho_aA) - vne_bits(rho)
+        rho_tilde = twirled_petz_recover(rho, 2, 2, 2)
+        tr_err = abs(float(np.real(np.trace(rho_tilde))) - 1.0)
+        require_true(tr_err < 1e-12, "twisted witness trace(rho_tilde) == 1")
+        lam_min_tilde = float(np.min(np.linalg.eigvalsh(rho_tilde)))
+        require_true(lam_min_tilde >= mu_star - 1e-12, "twisted witness lam_min(rho_tilde) >= mu_*")
+
+        F = root_fidelity(rho, rho_tilde)
+        neg2logF = -2.0 * math.log2(min(max(F, 1e-300), 1.0))
+        require_true(neg2logF <= iota + 1e-9, "twisted witness JRSWW bound")
+        delta_rec = 0.5 * float(np.sum(np.abs(np.linalg.eigvalsh(rho - rho_tilde))))
+        delta_fr = math.sqrt(max(0.0, 1.0 - 2.0 ** (-iota)))
+        require_true(delta_rec <= delta_fr + 1e-10, "twisted witness delta_rec <= delta_fr")
+
+        # Rank-deficit spectral constraint: (D - r) * mu_* <= delta_rec <= sqrt(1 - 2^-iota)
+        require_true((8 - rank_rho) * mu_star <= delta_rec + 1e-12, "rank-deficit (D-r)*mu_* <= delta_rec")
+        require_true((8 - rank_rho) * mu_star <= delta_fr + 1e-12, "rank-deficit (D-r)*mu_* <= delta_fr")
+
+        D_val = rel_ent_bits(rho, rho_tilde)
+        D2_val = d2_bits(rho, rho_tilde)
+        ub_d2 = 2.0 * math.log2(1.0 + 2.0 * (1.0 - 2.0 ** (-iota)) / mu_star)
+        ub_lin = 4.0 * iota / mu_star
+        require_true(D_val <= D2_val + 1e-9, "twisted witness D <= D2")
+        require_true(2.0 * D_val <= ub_d2 + 1e-8 and ub_d2 <= ub_lin + 1e-10, "twisted witness Thm 2(1)")
+        p_mix = min(1.0, delta_rec / mu_star)
+        if 1e-12 < p_mix < 1.0:
+            gamma_un = (rho - (1.0 - p_mix) * rho_tilde) / p_mix
+            require_true(float(np.min(np.linalg.eigvalsh(0.5 * (gamma_un + gamma_un.conj().T)))) >= -1e-10, "twisted witness star-shaped gamma PSD")
+
+        rows.append({
+            "q": q,
+            "d_A": 2,
+            "d_B": 2,
+            "d_a": 2,
+            "dim_total": 8,
+            "rank_rho": rank_rho,
+            "KD_A_B": 0.0,
+            "prod_trace_err": f"{prod_self_err:.3e}",
+            "lam_min_rho_AB": f"{lam_AB_min:.12f}",
+            "lam_min_rho_aA": f"{lam_aA_min:.12f}",
+            "lam_max_rho_A": f"{lam_A_max:.12f}",
+            "mu_star": f"{mu_star:.12f}",
+            "lam_min_tilde": f"{lam_min_tilde:.12f}",
+            "comm_norm_rho_aA": f"{comm_norm:.12e}",
+            "iota_bits": f"{iota:.12f}",
+            "Ic_B_given_aA_bits": f"{ic_B_aA:.12f}",
+            "delta_rec": f"{delta_rec:.12f}",
+            "delta_fr": f"{delta_fr:.12f}",
+            "D_minus_r_times_mu_star": f"{(8 - rank_rho) * mu_star:.12f}",
+            "two_D_bits": f"{2.0 * D_val:.12f}",
+            "ub_d2_petz": f"{ub_d2:.12f}",
+            "ub_lin_4iota_mu": f"{ub_lin:.12f}",
+        })
+    return rows
+
+
 def main() -> None:
     enforce_no_optimize()
     rand_check = test_random_full_rank_states()
+    twisted_wit = test_rank_deficient_twisted_witness()
     comp_rows, crossovers = arb_compare_bounds()
     neg_ctrl = negative_control_rank_deficient()
     result = {
         "theorem": "Theorem 2",
         "random_full_rank_tests": rand_check,
+        "rank_deficient_twisted_witness": twisted_wit,
         "comparison_table": comp_rows,
         "crossovers": crossovers,
         "negative_control_rank_deficient": neg_ctrl,
     }
     write_json(DATA_DIR / "results_t2.json", result)
-    print(f"T2 PASS: tested={rand_check['n_states_tested']} min_ratio={rand_check['min_lam_min_over_mu_star']} max_D-D2={rand_check['max_D_minus_D2']}")
+    print(f"T2 PASS: tested={rand_check['n_states_tested']} twisted_w={len(twisted_wit)} min_ratio={rand_check['min_lam_min_over_mu_star']} max_D-D2={rand_check['max_D_minus_D2']}")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Adversarial tamper suite (36 tests) verifying rejection of corrupted math, broken
+"""Adversarial tamper suite (38 tests) verifying rejection of corrupted math, broken
 identities, optimization flags, missing/altered manifest entries, and invalid bounds."""
 
 from __future__ import annotations
@@ -192,8 +192,16 @@ def main() -> None:
         run_test("35_manifest_corrupted_sha256", t_bad_hash)
         run_test("36_corrupted_json_syntax", t_bad_json)
 
-    assert passed == 36
-    print(f"TAMPER PASS: {passed}/36 adversarial tests rejected")
+    # 37-38: Reviewer iter103 regression tampers (T1 product-branch rate, T2 rank-deficient twisted witness)
+    t1_d = json.loads((DATA_DIR / "results_t1.json").read_text())
+    row_p1 = next(r for r in t1_d["bec_p_sweep_k64_theta_1_6"] if r["p"] == "1e-1")
+    run_test("37_T1_false_unscaled_KD_eq_k", lambda: abs(float(row_p1["KD_aApp_BBp"]) - 64.0) < 1e-6)
+    t2_d = json.loads((DATA_DIR / "results_t2.json").read_text())
+    w05 = next(r for r in t2_d["rank_deficient_twisted_witness"] if r["q"] == 0.5)
+    run_test("38_T2_twisted_witness_full_rank_false", lambda: w05["rank_rho"] == w05["dim_total"] or float(w05["D_minus_r_times_mu_star"]) > float(w05["delta_fr"]))
+
+    assert passed == 38
+    print(f"TAMPER PASS: {passed}/38 adversarial tests rejected")
 
 
 if __name__ == "__main__":
